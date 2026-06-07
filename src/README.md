@@ -15,10 +15,16 @@ A super simple FastAPI application that allows students to view and sign up for 
    pip install fastapi uvicorn
    ```
 
-2. Run the application:
+2. Run the application from the `src` directory:
 
    ```
-   python app.py
+   cd src && python app.py
+   ```
+
+   Or start the app directly with Uvicorn from the repository root:
+
+   ```
+   uvicorn src.app:app --reload
    ```
 
 3. Open your browser and go to:
@@ -30,6 +36,7 @@ A super simple FastAPI application that allows students to view and sign up for 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
+| GET    | `/activities/{activity_name}`                                     | Get details for a single activity                                   |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
 
 ## Data Model
